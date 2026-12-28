@@ -35,10 +35,9 @@ print("Download complete.")
 with zipfile.ZipFile(zip_path, "r") as zip_file:
     for file in zip_file.namelist():
         if file.endswith(".csv"):
-            zip_file.extract(file, RAW_DIR)
+            csv_path = Path(zip_file.extract(file, RAW_DIR))
             print(f"Extracted: {file}")
 
-csv_path = next(RAW_DIR.glob("*.csv"))
 
 df = pd.read_csv(csv_path, low_memory=False)
 
