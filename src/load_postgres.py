@@ -17,7 +17,7 @@ load_dotenv(BASE_DIR / ".env")
 def get_connection():
 
     return psycopg2.connect(
-        host="127.0.0.1",
+        host=os.getenv("POSTGRES_HOST", "127.0.0.1"),
         port=os.getenv("POSTGRES_PORT"),
         database=os.getenv("POSTGRES_DB"),
         user=os.getenv("POSTGRES_USER"),

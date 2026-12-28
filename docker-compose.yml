@@ -20,5 +20,43 @@ services:
       timeout: 5s
       retries: 5
 
+  airflow:
+    build:
+      context: ./airflow
+      dockerfile: Dockerfile
+
+    container_name: airline_airflow
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "true"
+      AIRFLOW__CORE__PARALLELISM: "2"
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: "sqlite:////opt/airflow/state/airflow.db"
+
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+
+    ports:
+      - "127.0.0.1:8080:8080"
+
+    volumes:
+      - ./airflow/dags:/opt/airflow/dags
+      - ./src:/opt/pipeline/src:ro
+      - ./data:/opt/pipeline/data
+      - ./airline_analytics:/opt/pipeline/airline_analytics
+      - airflow_data:/opt/airflow/state
+      - airflow_logs:/opt/airflow/logs
+
+    command: standalone
+
 volumes:
   postgres_data:
+  airflow_data:
+  airflow_logs:
