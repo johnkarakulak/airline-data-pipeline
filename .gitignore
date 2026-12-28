@@ -5,3 +5,8 @@ __pycache__/
 data/raw/
 data/processed/
 .vscode/
+.venv-dbt/
+target/
+dbt_packages/
+logs/
+profiles.yml

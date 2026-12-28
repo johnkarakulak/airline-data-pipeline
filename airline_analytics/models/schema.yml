@@ -1,0 +1,76 @@
+version: 2
+
+models:
+
+  - name: dim_airlines
+    description: "Unique reporting airlines."
+
+    columns:
+      - name: airline_code
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_airports
+    description: "Airport locations and identifiers."
+
+    columns:
+      - name: airport_code
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_date
+    description: "Calendar attributes for observed flight dates."
+
+    columns:
+      - name: flight_date
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fct_flights
+    description: "One record per scheduled flight occurrence."
+
+    columns:
+      - name: flight_date
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: flight_date
+
+      - name: airline_code
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_airlines')
+                field: airline_code
+
+      - name: origin_airport_code
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_airports')
+                field: airport_code
+
+      - name: destination_airport_code
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_airports')
+                field: airport_code
+
+      - name: flight_status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - Completed
+                  - Cancelled
+                  - Diverted

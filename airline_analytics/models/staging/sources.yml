@@ -1,0 +1,35 @@
+version: 2
+
+sources:
+  - name: staging
+    schema: staging
+    description: "Flight records loaded into PostgreSQL by the Python ingestion pipeline."
+
+    tables:
+      - name: flights
+        description: "US domestic flight performance records from BTS."
+
+        columns:
+          - name: flight_date
+            data_tests:
+              - not_null
+
+          - name: airline
+            data_tests:
+              - not_null
+
+          - name: origin
+            data_tests:
+              - not_null
+
+          - name: destination
+            data_tests:
+              - not_null
+
+          - name: cancelled
+            data_tests:
+              - not_null
+
+          - name: diverted
+            data_tests:
+              - not_null
